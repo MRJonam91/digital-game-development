@@ -1,0 +1,7 @@
+# Verifica di una build
+
+- Identifica commit o versione, percorso di avvio, sistemi supportati, comandi del repository e profilo dei test. Per un gioco web prova anche la build servita dal sottopercorso reale e le risorse che devono essere disponibili offline, se applicabile.
+- Testa un percorso realistico con gli input previsti e osserva cosa succede durante caricamento, ripresa, cambio di contesto, errore e riavvio. Inizia vicino al rischio. Un gioco che carica una città diversa può perdere più dati rispetto a un semplice reload. Per problemi di visibilità o layout verifica anche lo schermo e il metodo di input interessati.
+- Per i salvataggi annota la versione di ogni fixture e i campi di stato da preservare. Verifica separatamente lettura iniziale, scrittura dopo una vera azione, seconda lettura e recupero dopo dati corrotti o accesso negato. Fallire in sicurezza richiede una prova del contenuto persistito prima e dopo, oltre al messaggio visibile.
+- Per simulazioni usa uno scenario ripetibile e spiega cosa misurano i valori. Per esempio, in una città simulata usa gli stessi archi, la stessa domanda e il medesimo seed per confrontare due proposte. Indica quali proprietà derivano da dati osservati e quali emergono dal modello.
+- Distingui verifiche automatiche, sessioni giocate da persone e giudizi di design. Se una dipendenza esterna è simulata, indica il perimetro coperto e dove serve uno smoke test con il servizio effettivo.
